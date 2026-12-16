@@ -360,6 +360,7 @@
                         <li><a onclick="switchTab('wrist')">Wrist support design & prototype</a></li>
                         <li><a onclick="switchTab('rocketry')">AIAA rocketry projects</a></li>
                         <li><a onclick="switchTab('sorting')">Automated color sorting machine</a></li>
+                        <li><a onclick="switchTab('cooling')">Actuator cooling coil simulation</a></li>
                     </ul>
                 </li>
                 <li><a onclick="switchTab('experience')" class="nav-link" id="link-experience">Professional Experience</a></li>
@@ -393,6 +394,7 @@
             <li><button onclick="switchTab('wrist')" class="btn-magenta" style="width: 100%; text-align: center;">3. Wrist support design & prototype</button></li>
             <li><button onclick="switchTab('rocketry')" class="btn-magenta" style="width: 100%; text-align: center;">4. AIAA rocketry projects</button></li>
             <li><button onclick="switchTab('sorting')" class="btn-magenta" style="width: 100%; text-align: center;">5. Automated color sorting machine</button></li>
+            <li><button onclick="switchTab('cooling')" class="btn-magenta" style="width: 100%; text-align: center;">6. Actuator cooling coil simulation</button></li>
         </ul>
     </section>
 
@@ -584,7 +586,47 @@
             <button onclick="switchTab('projects')" class="btn-magenta" style="background: transparent; border: 1px solid var(--accent-magenta);">← Back to Projects</button>
         </div>
     </section>
+<!-- Actuator Cooling Coil Simulation Section -->
+    <section id="cooling">
+        <h2 class="section-title">Actuator Cooling Coil Simulation</h2>
+        <p class="section-desc">Coupled Ansys Workbench fluid, thermal, and structural FEA evaluating a two-turn copper helical cooling coil for a robotic shoulder actuator.</p>
 
+        <div class="showcase-container">
+            <div class="showcase-viewer">
+                <div class="showcase-viewport">
+                    <img id="cooling-img" src="" alt="Image coming soon" style="color: var(--text-gray); font-size: 0.95rem;">
+                </div>
+                <div class="showcase-controls">
+                    <button class="btn-magenta" onclick="prevCoolingSlide()" style="padding: 8px 18px; font-size: 0.9rem;">‹ Prev</button>
+                    <span id="cooling-counter" style="color: var(--text-gray); font-size: 0.95rem; font-weight: 500;">Section 1 of 5</span>
+                    <button class="btn-magenta" onclick="nextCoolingSlide()" style="padding: 8px 18px; font-size: 0.9rem;">Next ›</button>
+                </div>
+            </div>
+
+            <div class="showcase-info-card">
+                <span id="cooling-tag" class="showcase-tag">Section 1: Introduction</span>
+                <h3 id="cooling-title">Project Objective & Thermal Bottleneck</h3>
+                <p id="cooling-desc">Evaluated a two-turn copper helical cooling coil proposed by RoboCool Solutions to prevent a robotic shoulder actuator from reaching 80°C after two hours of continuous operation. The goal was to select the optimal coolant and flow rate using Ansys Workbench while meeting a Factor of Safety ≥ 2.0 and a realistic onboard pump pressure drop.</p>
+                <ul class="showcase-specs" id="cooling-specs">
+                    <li><span>Coolants Evaluated:</span> <strong>Water, 40% Propylene Glycol, Paraffin</strong></li>
+                    <li><span>Target Structural FOS:</span> <strong>≥ 2.0</strong></li>
+                    <li><span>Simulation Suite:</span> <strong>Ansys Workbench (Fluent, Thermal, Structural)</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Full Report Request Card -->
+        <div style="background: var(--bg-card); padding: 25px 30px; border-radius: 12px; border: 1px solid rgba(255, 0, 127, 0.3); max-width: 1200px;">
+            <h3 style="color: var(--text-light); margin-bottom: 8px;">Full Technical Report</h3>
+            <p style="color: var(--text-gray); margin: 0; font-size: 1rem; line-height: 1.6;">
+                If you'd like to see the full report, feel free to <a href="#contact" onclick="switchTab('contact'); return false;" style="color: var(--accent-magenta); text-decoration: underline; font-weight: 600; cursor: pointer;">contact</a> me.
+            </p>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <button onclick="switchTab('projects')" class="btn-magenta" style="background: transparent; border: 1px solid var(--accent-magenta);">← Back to Projects</button>
+        </div>
+    </section>
     <!-- Professional Experience Section -->
     <section id="experience">
         <h2 class="section-title">Professional Experience</h2>
@@ -701,7 +743,7 @@
                 targetSection.classList.add('active-section');
             }
 
-            if (tabId === 'fidget' || tabId === 'traffic' || tabId === 'wrist' || tabId === 'rocketry' || tabId === 'sorting') {
+           if (tabId === 'fidget' || tabId === 'traffic' || tabId === 'wrist' || tabId === 'rocketry' || tabId === 'sorting' || tabId === 'cooling') {
                 const projLink = document.getElementById('link-projects');
                 if (projLink) projLink.classList.add('active');
             } else {
@@ -934,6 +976,101 @@
             wristIndex = (wristIndex - 1 + wristData.length) % wristData.length;
             updateWristSlide();
         }
+
+        /* -------------------------------------------------------------
+           ACTUATOR COOLING COIL SLIDER DATA
+        ------------------------------------------------------------- */
+        const coolingData = [
+            {
+                img: "",
+                tag: "Section 1: Introduction",
+                title: "Project Objective & Thermal Bottleneck",
+                desc: "Evaluated a two-turn copper helical cooling coil proposed by RoboCool Solutions to prevent a robotic shoulder actuator from reaching 80°C after two hours of continuous operation. The goal was to select the optimal coolant and flow rate using Ansys Workbench while meeting a Factor of Safety ≥ 2.0 and a realistic onboard pump pressure drop.",
+                specs: [
+                    { label: "Coolants Evaluated", value: "Water, 40% Propylene Glycol, Paraffin" },
+                    { label: "Target Structural FOS", value: "≥ 2.0" },
+                    { label: "Simulation Suite", value: "Ansys Workbench (Fluent, Thermal, Structural)" }
+                ]
+            },
+            {
+                img: "",
+                tag: "Section 2: Problem Statement",
+                title: "Geometry, Coupling & Boundary Conditions",
+                desc: "Modeled a copper helical tube (9.525 mm OD, 8.0 mm bore) across linked Fluent, Steady-State Thermal, and Static Structural systems. Applied a 20°C coolant inlet, 2,150 W/m² heat flux, 80°C motor housing boundary, and rigidly fixed tube leads—noting that rigid anchors represent a conservative worst-case compared to flexible hoses.",
+                specs: [
+                    { label: "Tube Dimensions", value: "9.525 mm OD / 8.0 mm Bore (Copper)" },
+                    { label: "Thermal Loads", value: "20°C Inlet, 2,150 W/m² Flux, 80°C Face" },
+                    { label: "Structural Constraint", value: "Rigidly Fixed Inlet & Outlet Leads" }
+                ]
+            },
+            {
+                img: "",
+                tag: "Section 3: Method & Rationale",
+                title: "Hand Calculations & Multi-Physics Setup",
+                desc: "Calculated inlet velocities and volume flow rates across 9 configurations (3 coolants at Re = 10³, 10⁵, and 10⁷). Pre-simulation flags identified only laminar water (0.125 m/s) and laminar 40% propylene glycol (0.531 m/s) as realistic. Used a multi-part mesh with wall inflation layers to resolve boundary-layer velocity gradients.",
+                specs: [
+                    { label: "Cases Analyzed", value: "9 Total (Re = 10³, 10⁵, 10⁷)" },
+                    { label: "Bore Cross-Section", value: "5.0265 × 10⁻⁵ m²" },
+                    { label: "Mesh Refinement", value: "Wall Inflation Layers (No-Slip Interface)" }
+                ]
+            },
+            {
+                img: "",
+                tag: "Section 4: Results & Validation",
+                title: "Verification & 9-Case Comparison",
+                desc: "Baseline water (Re = 10³) passed all checks: residuals < 10⁻⁴, negligible mass imbalance, and a 1.391 K outlet temperature rise matching the 1.39 K theoretical calculation. All turbulent and paraffin cases failed due to extreme pressure drops (up to 3.75 × 10¹¹ Pa). Water at Re = 10³ removed 7,060.5 W with just a 97.7 Pa pressure drop.",
+                specs: [
+                    { label: "Heat Removed (Water, Re=10³)", value: "7,060.5 W" },
+                    { label: "Pressure Drop", value: "97.7 Pa" },
+                    { label: "Coil vs. Support Stress", value: "0.23 MPa (Coil) / 209.89 MPa (Supports)" }
+                ]
+            },
+            {
+                img: "",
+                tag: "Section 5: Conclusion",
+                title: "Final Recommendation & Design Fix",
+                desc: "Recommended water at Re = 10³ as the optimal configuration for thermal performance and pump feasibility. Although the minimum FOS was 1.33, the stress was artificially concentrated at the rigid supports restricting thermal expansion. Replacing rigid anchors with flexible hoses resolves this localized stress, making the design safe and efficient.",
+                specs: [
+                    { label: "Recommended Coolant", value: "Water (Laminar, Re = 10³)" },
+                    { label: "Simulated Min FOS", value: "1.33 (Driven by Rigid Supports)" },
+                    { label: "Proposed Modification", value: "Use Flexible Hose Connections" }
+                ]
+            }
+        ];
+
+        let coolingIndex = 0;
+
+        function updateCoolingSlide() {
+            const data = coolingData[coolingIndex];
+            const imgEl = document.getElementById('cooling-img');
+
+            imgEl.style.opacity = 0;
+            setTimeout(() => {
+                imgEl.src = data.img;
+                imgEl.style.opacity = 1;
+            }, 150);
+
+            document.getElementById('cooling-tag').textContent = data.tag;
+            document.getElementById('cooling-title').textContent = data.title;
+            document.getElementById('cooling-desc').textContent = data.desc;
+            document.getElementById('cooling-counter').textContent = `Section ${coolingIndex + 1} of ${coolingData.length}`;
+
+            const specsList = document.getElementById('cooling-specs');
+            specsList.innerHTML = data.specs.map(s => 
+                `<li><span>${s.label}:</span> <strong>${s.value}</strong></li>`
+            ).join('');
+        }
+
+        function nextCoolingSlide() {
+            coolingIndex = (coolingIndex + 1) % coolingData.length;
+            updateCoolingSlide();
+        }
+
+        function prevCoolingSlide() {
+            coolingIndex = (coolingIndex - 1 + coolingData.length) % coolingData.length;
+            updateCoolingSlide();
+        }
+        
     </script>
 </body>
 </html>
